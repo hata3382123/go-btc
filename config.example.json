@@ -1,0 +1,58 @@
+{
+  "exchange": {
+    "type": "binance",
+    "initial_balance": 10000.0,
+    "initial_price": 50000.0,
+    "binance": {
+      "api_key": "your_binance_api_key_here",
+      "api_secret": "your_binance_api_secret_here",
+      "testnet": true
+    }
+  },
+  "strategies": [
+    {
+      "name": "移动平均线策略",
+      "enabled": true,
+      "symbol": "BTC/USDT",
+      "initial_capital": 10000.0,
+      "parameters": {
+        "short_period": 5.0,
+        "long_period": 20.0
+      }
+    },
+    {
+      "name": "RSI策略",
+      "enabled": true,
+      "symbol": "BTC/USDT",
+      "initial_capital": 10000.0,
+      "parameters": {
+        "period": 14.0,
+        "oversold": 30.0,
+        "overbought": 70.0
+      }
+    },
+    {
+      "name": "MACD策略",
+      "enabled": false,
+      "symbol": "BTC/USDT",
+      "initial_capital": 10000.0,
+      "parameters": {
+        "fast_period": 12.0,
+        "slow_period": 26.0,
+        "signal_period": 9.0
+      }
+    }
+  ],
+  "risk": {
+    "max_position_size": 0.2,
+    "max_daily_loss": 0.05,
+    "stop_loss_percent": 2.0,
+    "take_profit_percent": 5.0
+  },
+  "trading": {
+    "symbol": "BTC/USDT",
+    "interval": "10s",
+    "min_signal_strength": 0.5
+  }
+}
+
